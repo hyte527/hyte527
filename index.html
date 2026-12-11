@@ -1,0 +1,625 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека книг по жанрам</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ФАНТАСТИКА -->
+    <section id="scifi" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#detective" class="next-btn">Детективы →</a>
+                </div>
+                <h2>Фантастика</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="picnic" data-pdf="books/picnic.pdf" data-epub="books/picnic.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/picnic.jpg" alt="Пикник на обочине" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Пикник на обочине</h3>
+                    <p class="author">Аркадий и Борис Стругацкие</p>
+                    <p class="summary">После загадочного «Посещения» инопланетян на Земле образовались опасные Зоны, полные смертельных аномалий и таинственных артефактов. Опытный сталкер Рэдрик Шухарт нелегально проникает за периметр, рискуя жизнью ради добычи и обеспечения своей семьи. Со временем он понимает, что находки пришельцев меняют не только науку, но и саму природу человека. Главной целью героя становится легендарный Золотой Шар, способный исполнить самое сокровенное желание.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="dune" data-pdf="books/dune.pdf" data-epub="books/dune.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/dune.jpg" alt="Дюна" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Дюна</h3>
+                    <p class="author">Фрэнк Герберт</p>
+                    <p class="summary">В далеком будущем благородный дом Атрейдесов получает в управление пустынную планету Арракис. Это единственное место во Вселенной, где добывают бесценное вещество «пряность», необходимое для межзвездных перелетов. В результате коварного заговора семья молодого Пола Атрейдеса погибает, а сам он вынужден бежать в безжизненную пустыню. Там юноша обретает союзников среди коренного народа фрименов и становится лидером, способным изменить судьбу всей галактики.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДЕТЕКТИВЫ -->
+    <section id="detective" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#classic" class="next-btn">Классика →</a>
+                </div>
+                <h2>Детективы</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="azazel" data-pdf="books/azazel.pdf" data-epub="books/azazel.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/azazel.jpg" alt="Азазель" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Азазель</h3>
+                    <p class="author">Борис Акунин</p>
+                    <p class="summary">Москва, 1876 год. Юный коллежский регистратор сыскного управления Эраст Фандорин берется за расследование странного публичного самоубийства богатого студента. Казалось бы, заурядное дело внезапно обрастает загадочными смертями и таинственными уликами. Нити расследования выводят начинающего сыщика на след могущественной подпольной организации «Азазель». Чтобы раскрыть глобальный заговор, герою придется проявить незаурядный ум и столкнуться с безжалостными врагами.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="ten" data-pdf="books/ten.pdf" data-epub="books/ten.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/ten.jpg" alt="Десять негритят" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Десять негритят (И никого не стало)</h3>
+                    <p class="author">Агата Кристи</p>
+                    <p class="summary">Десять совершенно незнакомых друг с другом людей приезжают по приглашению таинственных хозяев на уединенный скалистый остров. В первый же вечер голос с граммофонной пластинки обвиняет каждого из гостей в прошлых преступлениях, оставшихся безнаказанными. Отрезанные от большой земли сильным штормом, люди начинают погибать один за другим при загадочных обстоятельствах. Каждое убийство в точности повторяет сюжет старинной детской считалки, а с каждой смертью со стола исчезает одна фарфоровая фигурка.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- КЛАССИЧЕСКАЯ ЛИТЕРАТУРА -->
+    <section id="classic" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#fantasy" class="next-btn">Фэнтези →</a>
+                </div>
+                <h2>Классическая литература</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="master" data-pdf="books/master.pdf" data-epub="books/master.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/master.jpg" alt="Мастер и Маргарита" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Мастер и Маргарита</h3>
+                    <p class="author">Михаил Булгаков</p>
+                    <p class="summary">В Москву 1930-х годов прибывает сам сатана под именем иностранного профессора Воланда со своей колоритной свитой. Его визит оборачивается чередой мистических и сатирических происшествий, обнажающих человеческие пороки и жадность. Параллельно в романе разворачивается трагическая история любви опального писателя Мастера и самоотверженной Маргариты, готовой на сделку с нечистой силой ради спасения возлюбленного. Сюжет переплетается с библейской историей о Понтии Пилате и Иешуа, поднимая вечные вопросы добра, зла и милосердия.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="gatsby" data-pdf="books/gatsby.pdf" data-epub="books/gatsby.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/gatsby.jpg" alt="Великий Гэтсби" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Великий Гэтсби</h3>
+                    <p class="author">Фрэнсис Скотт Фицджеральд</p>
+                    <p class="summary">Действие разворачивается в Америке «ревущих двадцатых», в эпоху джаза, сухого закона и бурного экономического подъема. Загадочный миллионер Джей Гэтсби каждую неделю устраивает в своем роскошном особняке на Лонг-Айленде шумные вечеринки для всей светской публики. Однако за блеском богатства и джаза скрывается единственная цель — привлечь внимание Дейзи Бьюкенен, его давней возлюбленной. История рассказывает о крушении американской мечты и о том, к чему приводит слепая одержимость прошлым.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФЭНТЕЗИ -->
+    <section id="fantasy" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#adventure" class="next-btn">Приключения →</a>
+                </div>
+                <h2>Фэнтези</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="volkodav" data-pdf="books/volkodav.pdf" data-epub="books/volkodav.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/volkodav.jpg" alt="Волкодав" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Волкодав</h3>
+                    <p class="author">Мария Семёнова</p>
+                    <p class="summary">Волкодав — последний воин из истребленного рода Серых Псов, чудом выживший после многолетней каторги в Самоцветных горах. Вырвавшись на свободу, он мстит заклятому врагу за гибель своего племени и отправляется странствовать по суровому миру. На пути героя встречаются верные спутники, коварные разбойники и могущественные жрецы. Защищая слабых и невинных, суровый воин постепенно учится заново доверять людям и находит истинный смысл жизни.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="lotr" data-pdf="books/lotr.pdf" data-epub="books/lotr.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/lotr.jpg" alt="Властелин колец" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Властелин колец</h3>
+                    <p class="author">Джон Р. Р. Толкин</p>
+                    <p class="summary">Спокойная жизнь хоббита Фродо Бэггинса рушится, когда он узнает, что унаследованное им золотое кольцо является главным оружием темного властелина Саурона. Чтобы спасти Средиземье от порабощения, Фродо должен отнести артефакт в самое сердце вражеских земель и бросить в пламя Роковой горы. В опасное путешествие с ним отправляется Братство Кольца, объединившее людей, эльфов, гномов и хоббитов. Героям предстоит пройти через предательства, великие битвы и тяжелейшие испытания духа.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРИКЛЮЧЕНИЯ -->
+    <section id="adventure" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#horror" class="next-btn">Ужасы и мистика →</a>
+                </div>
+                <h2>Приключения</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="captains" data-pdf="books/captains.pdf" data-epub="books/captains.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/captains.jpg" alt="Два капитана" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Два капитана</h3>
+                    <p class="author">Вениамин Каверин</p>
+                    <p class="summary">В детстве немой мальчик Саня Григорьев случайно находит сумку погибшего почтальона с письмами пропавшей полярной экспедиции капитана Татаринова. Эта находка определяет всю его дальнейшую жизнь и заставляет выбрать профессию полярного летчика. Повзрослев, Саня влюбляется в дочь того самого капитана и сталкивается с интригами людей, виновных в гибели экспедиции. Пройдя через суровые испытания Севера и Великую Отечественную войну, герой остается верен своему девизу: «Бороться и искать, найти и не сдаваться».</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="montecristo" data-pdf="books/montecristo.pdf" data-epub="books/montecristo.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/montecristo.jpg" alt="Граф Монте-Кристо" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Граф Монте-Кристо</h3>
+                    <p class="author">Александр Дюма</p>
+                    <p class="summary">Молодой и успешный моряк Эдмон Дантес накануне собственной свадьбы становится жертвой зависти и ложного доноса. Без суда и следствия его заключают в мрачный островной замок Иф, где он проводит долгие четырнадцать лет. Познакомившись в тюрьме с мудрым аббатом Фариа, Эдмон получает знания и узнает тайну несметных сокровищ острова Монте-Кристо. Совершив дерзкий побег и обретя баснословное богатство, он возвращается в Париж под именем загадочного графа, чтобы свершить возмездие.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- УЖАСЫ И МИСТИКА -->
+    <section id="horror" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#romance" class="next-btn">Романы о любви →</a>
+                </div>
+                <h2>Ужасы и мистика</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="viy" data-pdf="books/viy.pdf" data-epub="books/viy.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/viy.jpg" alt="Вий" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Вий</h3>
+                    <p class="author">Николай Гоголь</p>
+                    <p class="summary">Киевский студент-философ Хома Брут во время ночлега на хуторе сталкивается со старухой-ведьмой и случайно забивает ее до смерти. Вскоре бурсака вызывают в богатое село отпевать умершую красавицу-панночку, в которой он с ужасом узнает ту самую колдунью. По ее предсмертной воле Хома должен три ночи подряд читать молитвы в запертой старинной церкви. С каждой ночью нечистая сила становится все страшнее, а в финале на помощь ведьме приходит жуткий дух Вий.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="shining" data-pdf="books/shining.pdf" data-epub="books/shining.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/shining.jpg" alt="Сияние" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Сияние</h3>
+                    <p class="author">Стивен Кинг</p>
+                    <p class="summary">Бывший учитель и начинающий писатель Джек Торранс устраивается зимним смотрителем в огромный горный отель «Оверлук». Он надеется, что тишина и уединение помогут ему наладить отношения с женой и сыном Дэнни, а также дописать пьесу. Однако отель, отрезанный от цивилизации снежными заносами, хранит мрачную историю прошлых убийств и самоубийств. Зловещие силы здания начинают воздействовать на разум Джека, а маленький Дэнни, обладающий даром телепатии, первым чувствует смертельную угрозу.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- РОМАНЫ О ЛЮБВИ -->
+    <section id="romance" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#scifi" class="next-btn">Фантастика →</a>
+                </div>
+                <h2>Романы о любви</h2>
+            </div>
+
+            <div class="books-grid">
+                <article class="book-card" data-id="bracelet" data-pdf="books/bracelet.pdf" data-epub="books/bracelet.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/bracelet.jpg" alt="Гранатовый браслет" class="book-cover">
+                    <span class="badge ru">Русская литература</span>
+                    <h3>Гранатовый браслет</h3>
+                    <p class="author">Александр Куприн</p>
+                    <p class="summary">Мелкий чиновник Георгий Желтков на протяжении восьми лет тайно и безответно влюблен в замужнюю княгиню Веру Шеину. В день ее именин он решается отправить ей скромную семейную реликвию — позолоченный браслет, украшенный редкими красными гранатами. Родственники княгини требуют от Желткова навсегда прекратить переписку и покинуть город, что приводит к трагической развязке. Только после смерти влюбленного Вера осознает, что в ее жизни произошло величайшее чувство, о котором мечтает каждая женщина.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-id="pride" data-pdf="books/pride.pdf" data-epub="books/pride.epub">
+                    <button class="btn-reading" title="Читаю сейчас">🔖</button>
+                    <img src="images/pride.jpg" alt="Гордость и предубеждение" class="book-cover">
+                    <span class="badge foreign">Зарубежная литература</span>
+                    <h3>Гордость и предубеждение</h3>
+                    <p class="author">Джейн Остин</p>
+                    <p class="summary">В провинциальном английском семействе Беннет пять дочерей, и главная забота их матери — выгодно выдать девушек замуж. По соседству поселяется богатый и обаятельный мистер Бингли вместе со своим надменным и замкнутым другом мистером Дарси. Остроумная Элизабет Беннет сразу же проникается к Дарси неприязнью из-за его высокомерия и нелестных отзывов о ее семье. Однако череда жизненных событий заставляет обоих героев пересмотреть свои взгляды и преодолеть собственные гордость и предубеждения.</p>
+                    <div class="card-actions">
+                        <button class="btn-read">Читать</button>
+                        <button class="btn-read-done" title="Прочитано">✓</button>
+                        <button class="btn-fav" title="В избранное">♥</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- СПИСКИ ПОЛЬЗОВАТЕЛЯ -->
+    <section id="reading-now" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#favorites" class="next-btn">Избранное →</a>
+                </div>
+                <h2>Читаю сейчас</h2>
+            </div>
+            <div id="reading-grid" class="books-grid"></div>
+            <p id="reading-empty" class="fav-empty">Вы пока не отметили ни одной книги, которую читаете сейчас. Нажмите «🔖» на карточке книги!</p>
+        </div>
+    </section>
+
+    <section id="favorites" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#completed" class="next-btn">Прочитанное →</a>
+                </div>
+                <h2>Избранные книги</h2>
+            </div>
+            <div id="favorites-grid" class="books-grid"></div>
+            <p id="favorites-empty" class="fav-empty">Вы пока не добавили ни одной книги в избранное. Нажмите «♥» на карточке понравившейся книги!</p>
+        </div>
+    </section>
+
+    <section id="completed" class="genre-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-nav">
+                    <a href="#" class="back-btn">← К жанрам</a>
+                    <a href="#scifi" class="next-btn">К книгам →</a>
+                </div>
+                <h2>Прочитанные книги</h2>
+            </div>
+            <div id="completed-grid" class="books-grid"></div>
+            <p id="completed-empty" class="fav-empty">Вы пока не отметили ни одной книги как прочитанную. Нажмите «✓» на карточке книги!</p>
+        </div>
+    </section>
+    <!-- СТАРТОВЫЙ ЭКРАН -->
+    <main class="welcome-screen">
+        <div class="container">
+            <div class="welcome-box">
+                <h1>Добро пожаловать в библиотеку!</h1>
+                <p>Выберите жанр или найдите нужную книгу по названию и автору:</p>
+
+                <div class="user-lists-nav">
+                    <a href="#reading-now" class="reading-menu-btn">🔖 Читаю сейчас <span class="reading-count" id="reading-count">0</span></a>
+                    <a href="#favorites" class="fav-menu-btn">♥ Избранное <span class="fav-count" id="fav-count">0</span></a>
+                    <a href="#completed" class="completed-menu-btn">✓ Прочитанное <span class="completed-count" id="completed-count">0</span></a>
+                </div>
+
+                <div class="progress-box">
+                    <div class="progress-info">
+                        <span>Прогресс чтения</span>
+                        <span id="progress-text">0 из 14 (0%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <button id="random-book-btn" class="btn-random">🎲 Посоветовать случайную книгу</button>
+
+                <div class="search-wrapper">
+                    <input type="text" id="book-search" class="search-input" placeholder="Поиск по названию или автору...">
+                </div>
+
+                <p id="no-results" class="no-results">По вашему запросу книг не найдено.</p>
+                <div id="search-results" class="books-grid search-results"></div>
+
+                <nav class="big-menu">
+                    <a href="#scifi">Фантастика</a>
+                    <a href="#detective">Детективы</a>
+                    <a href="#classic">Классика</a>
+                    <a href="#fantasy">Фэнтези</a>
+                    <a href="#adventure">Приключения</a>
+                    <a href="#horror">Ужасы и мистика</a>
+                    <a href="#romance">Романы о любви</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ЧТЕНИЯ -->
+    <div id="read-modal" class="modal-overlay">
+        <div class="modal-box" id="modal-box">
+            <button id="modal-close" class="modal-close">✕</button>
+            <h3 id="modal-title">Название книги</h3>
+            <p id="modal-author" class="author">Автор</p>
+            <p id="modal-summary" class="summary">Описание книги</p>
+
+            <!-- Контейнер для встроенного чтения PDF -->
+            <div id="pdf-viewer-container" class="pdf-viewer-container">
+                <iframe id="pdf-frame" src="" frameborder="0"></iframe>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-open-pdf" class="btn-read">📖 Читать PDF здесь</button>
+                <button id="btn-fullscreen-pdf" class="btn-secondary">⛶ На весь экран</button>
+                <a id="btn-download-epub" href="#" download class="btn-secondary btn-download-link">⬇ Скачать EPUB</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = {
+                reading: JSON.parse(localStorage.getItem('reading')) || [],
+                favorites: JSON.parse(localStorage.getItem('favorites')) || [],
+                completed: JSON.parse(localStorage.getItem('completed')) || []
+            };
+
+            const modal = document.getElementById('read-modal');
+            const modalBox = document.getElementById('modal-box');
+            const pdfContainer = document.getElementById('pdf-viewer-container');
+            const pdfFrame = document.getElementById('pdf-frame');
+            const btnOpenPdf = document.getElementById('btn-open-pdf');
+            const btnFullscreenPdf = document.getElementById('btn-fullscreen-pdf');
+            const btnDownloadEpub = document.getElementById('btn-download-epub');
+
+            const searchInput = document.getElementById('book-search');
+            const searchResults = document.getElementById('search-results');
+            const noResults = document.getElementById('no-results');
+
+            let currentPdfUrl = '';
+
+            function saveState() {
+                localStorage.setItem('reading', JSON.stringify(state.reading));
+                localStorage.setItem('favorites', JSON.stringify(state.favorites));
+                localStorage.setItem('completed', JSON.stringify(state.completed));
+                updateUI();
+            }
+
+            function toggleItem(listName, id) {
+                const index = state[listName].indexOf(id);
+                if (index === -1) {
+                    state[listName].push(id);
+                } else {
+                    state[listName].splice(index, 1);
+                }
+                saveState();
+            }
+
+            function openModal(card) {
+                const id = card.dataset.id;
+                const title = card.querySelector('h3').textContent;
+                const author = card.querySelector('.author').textContent;
+                const summary = card.querySelector('.summary').textContent;
+
+                currentPdfUrl = card.dataset.pdf || `books/${id}.pdf`;
+                const epubUrl = card.dataset.epub || `books/${id}.epub`;
+
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-author').textContent = author;
+                document.getElementById('modal-summary').textContent = summary;
+
+                btnDownloadEpub.href = epubUrl;
+                btnDownloadEpub.setAttribute('download', `${title}.epub`);
+
+                pdfContainer.classList.remove('active');
+                modalBox.classList.remove('reading-mode');
+                pdfFrame.src = '';
+                btnOpenPdf.textContent = '📖 Читать PDF здесь';
+
+                modal.classList.add('open');
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                pdfContainer.classList.remove('active');
+                modalBox.classList.remove('reading-mode');
+                pdfFrame.src = '';
+            }
+
+            btnOpenPdf.addEventListener('click', () => {
+                if (!pdfContainer.classList.contains('active')) {
+                    pdfFrame.src = currentPdfUrl;
+                    pdfContainer.classList.add('active');
+                    modalBox.classList.add('reading-mode');
+                    btnOpenPdf.textContent = '🔼 Свернуть PDF';
+                } else {
+                    pdfContainer.classList.remove('active');
+                    modalBox.classList.remove('reading-mode');
+                    pdfFrame.src = '';
+                    btnOpenPdf.textContent = '📖 Читать PDF здесь';
+                }
+            });
+
+            btnFullscreenPdf.addEventListener('click', () => {
+                if (!pdfContainer.classList.contains('active')) {
+                    pdfFrame.src = currentPdfUrl;
+                    pdfContainer.classList.add('active');
+                    modalBox.classList.add('reading-mode');
+                    btnOpenPdf.textContent = '🔼 Свернуть PDF';
+                }
+                if (pdfFrame.requestFullscreen) {
+                    pdfFrame.requestFullscreen();
+                } else if (pdfFrame.webkitRequestFullscreen) {
+                    pdfFrame.webkitRequestFullscreen();
+                }
+            });
+
+            function bindCardEvents(card) {
+                const id = card.dataset.id;
+                card.querySelector('.btn-reading')?.addEventListener('click', () => toggleItem('reading', id));
+                card.querySelector('.btn-fav')?.addEventListener('click', () => toggleItem('favorites', id));
+                card.querySelector('.btn-read-done')?.addEventListener('click', () => toggleItem('completed', id));
+                card.querySelector('.btn-read')?.addEventListener('click', () => openModal(card));
+            }
+
+            function syncCardStates(container = document) {
+                container.querySelectorAll('.book-card').forEach(card => {
+                    const id = card.dataset.id;
+                    card.querySelector('.btn-reading')?.classList.toggle('active', state.reading.includes(id));
+                    card.querySelector('.btn-fav')?.classList.toggle('active', state.favorites.includes(id));
+                    card.querySelector('.btn-read-done')?.classList.toggle('active', state.completed.includes(id));
+                });
+            }
+
+            function renderList(listName, gridId, emptyId) {
+                const grid = document.getElementById(gridId);
+                const empty = document.getElementById(emptyId);
+                grid.innerHTML = '';
+
+                if (state[listName].length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+                empty.style.display = 'none';
+
+                state[listName].forEach(id => {
+                    const original = document.querySelector(`.genre-section:not(#reading-now):not(#favorites):not(#completed) .book-card[data-id="${id}"]`);
+                    if (original) {
+                        const clone = original.cloneNode(true);
+                        bindCardEvents(clone);
+                        grid.appendChild(clone);
+                    }
+                });
+            }
+
+            function updateUI() {
+                document.getElementById('reading-count').textContent = state.reading.length;
+                document.getElementById('fav-count').textContent = state.favorites.length;
+                document.getElementById('completed-count').textContent = state.completed.length;
+
+                const allOriginalCards = document.querySelectorAll('.genre-section:not(#reading-now):not(#favorites):not(#completed) .book-card');
+                const totalBooks = allOriginalCards.length;
+                const percent = totalBooks ? Math.round((state.completed.length / totalBooks) * 100) : 0;
+
+                document.getElementById('progress-text').textContent = `${state.completed.length} из ${totalBooks} (${percent}%)`;
+                document.getElementById('progress-fill').style.width = `${percent}%`;
+
+                renderList('reading', 'reading-grid', 'reading-empty');
+                renderList('favorites', 'favorites-grid', 'favorites-empty');
+                renderList('completed', 'completed-grid', 'completed-empty');
+
+                syncCardStates();
+            }
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.trim().toLowerCase();
+                searchResults.innerHTML = '';
+
+                if (!query) {
+                    searchResults.classList.remove('active');
+                    noResults.style.display = 'none';
+                    return;
+                }
+
+                const allCards = document.querySelectorAll('.genre-section:not(#reading-now):not(#favorites):not(#completed) .book-card');
+                let found = 0;
+
+                allCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const author = card.querySelector('.author').textContent.toLowerCase();
+
+                    if (title.includes(query) || author.includes(query)) {
+                        const clone = card.cloneNode(true);
+                        bindCardEvents(clone);
+                        searchResults.appendChild(clone);
+                        found++;
+                    }
+                });
+
+                if (found > 0) {
+                    searchResults.classList.add('active');
+                    noResults.style.display = 'none';
+                    syncCardStates(searchResults);
+                } else {
+                    searchResults.classList.remove('active');
+                    noResults.style.display = 'block';
+                }
+            });
+
+            document.getElementById('random-book-btn').addEventListener('click', () => {
+                const allCards = document.querySelectorAll('.genre-section:not(#reading-now):not(#favorites):not(#completed) .book-card');
+                if (allCards.length > 0) {
+                    const randomCard = allCards[Math.floor(Math.random() * allCards.length)];
+                    openModal(randomCard);
+                }
+            });
+
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.querySelectorAll('.book-card').forEach(bindCardEvents);
+            updateUI();
+        });
+    </script>
+</body>
+</html>
