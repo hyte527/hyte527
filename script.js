@@ -1,11 +1,21 @@
 // ==================== ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ (SUPABASE) ====================
 const SUPABASE_URL = 'https://' + 'dvhqubuwierhxlbxzbaw' + '.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_6j8FogTo7VfHcjMQAn5eug_1BvF7clX';
-
-const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
+let sb = null;
 let currentUser = null;
 let authMode = 'login';
+
+async function initSupabaseClient() {
+    if (window.supabase && !sb) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) {
+            currentUser = session.user;
+            updateAuthUI();
+            await syncWithCloud(true);
+        }
+    }
+}
 
 function openAuthModal() {
     document.getElementById('authErrorMsg').style.display = 'none';
@@ -26,10 +36,19 @@ function setAuthMode(mode, btn) {
 
 document.getElementById('authForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (!sb) return;
+    const errEl = document.getElementById('authErrorMsg');
+    if (!sb && window.supabase) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+    if (!sb) {
+        errEl.style.color = '#ef4444';
+        errEl.textContent = 'Библиотека облака ещё загружается или заблокирована сетью. Попробуйте через 2 секунды.';
+        errEl.style.display = 'block';
+        return;
+    }
+
     const email = document.getElementById('authEmail').value.trim();
     const password = document.getElementById('authPassword').value;
-    const errEl = document.getElementById('authErrorMsg');
     const submitBtn = document.getElementById('authSubmitBtn');
 
     errEl.style.display = 'none';
@@ -162,7 +181,6 @@ let results = JSON.parse(localStorage.getItem('examResults')) || [];
 let currentFilter = 'all';
 let myChart = null;
 
-// Шкалы перевода ЕГЭ (индекс = первичный балл, значение = вторичный балл)
 const SCORE_TABLES = {
     'Математика': [
         0, 6, 11, 17, 22, 27, 34, 40, 46, 52, 58, 64, 70, 72, 74, 76, 78,
@@ -301,7 +319,7 @@ function renderChart() {
     const chartWrapper = document.getElementById('chartWrapper');
     let filtered = results.filter(item => currentFilter === 'all' || item.subject === currentFilter);
 
-    if (filtered.length === 0) {
+    if (filtered.length === 0 || typeof Chart === 'undefined') {
         chartWrapper.style.display = 'none';
         return;
     }
@@ -373,6 +391,7 @@ function renderChart() {
         }
     });
 }
+
 // ==================== 2. ПЛАН ПРОБНИКОВ ====================
 document.getElementById('planDate').valueAsDate = new Date();
 let plans = JSON.parse(localStorage.getItem('examPlans')) || [];
@@ -443,6 +462,25 @@ function renderPlans() {
                 <div class="list-left">
                     <input type="checkbox" class="custom-checkbox" ${item.done ? 'checked' : ''} onchange="togglePlan(${item.id})">
                     <div class="item-info">
+function renderPlans() {
+    const list = document.getElementById('planList');
+    const empty = document.getElementById('emptyPlanMsg');
+
+    let sorted = [...plans].sort((a, b) => {
+        if (a.done !== b.done) return a.done - b.done;
+        return new Date(a.date) - new Date(b.date);
+    });
+
+    list.innerHTML = '';
+    if (sorted.length === 0) { empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    sorted.forEach(item => {
+        list.innerHTML += `
+            <div class="list-card ${item.done ? 'done' : ''}">
+                <div class="list-left">
+                    <input type="checkbox" class="custom-checkbox" ${item.done ? 'checked' : ''} onchange="togglePlan(${item.id})">
+                    <div class="item-info">
                         <div class="item-meta">
                             <span>📅 ${formatDate(item.date)}</span>
                             <span class="badge ${getSubjectBadgeClass(item.subject)}">${item.subject}</span>
@@ -458,9 +496,8 @@ function renderPlans() {
         `;
     });
 }
-
 // ==================== 3. ЦЕЛИ И СУНДУЧОК ====================
-let goals = JSON.parse(localStorage.getItem('examGoals')) || [];
+let goals = JSON.parse(localStorage.getItem('examGoals') || '[]');
 let selectedDurationDays = 30;
 let currentChestTab = 'won';
 
@@ -649,8 +686,9 @@ function renderChestList() {
         `;
     });
 }
+
 // ==================== 4. ДОМАШНЕЕ ЗАДАНИЕ И СВЯЗЬ С ЦЕЛЯМИ ====================
-let homeworks = JSON.parse(localStorage.getItem('examHomeworks')) || [];
+let homeworks = JSON.parse(localStorage.getItem('examHomeworks') || '[]');
 let currentHwFilter = 'all';
 
 function updateGoalSelectOptions() {
@@ -735,6 +773,10 @@ function renderHomeworks() {
     const list = document.getElementById('hwList');
     const empty = document.getElementById('emptyHwMsg');
 
+function renderHomeworks() {
+    const list = document.getElementById('hwList');
+    const empty = document.getElementById('emptyHwMsg');
+
     let filtered = homeworks.filter(h => currentHwFilter === 'all' || h.subject === currentHwFilter);
 
     list.innerHTML = '';
@@ -777,13 +819,4 @@ renderPlans();
 renderGoals();
 updateGoalSelectOptions();
 renderHomeworks();
-
-(async function initAuth() {
-    if (!sb) return;
-    const { data: { session } } = await sb.auth.getSession();
-    if (session && session.user) {
-        currentUser = session.user;
-        updateAuthUI();
-        await syncWithCloud(true);
-    }
-})();
+initSupabaseClient();
