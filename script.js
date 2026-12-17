@@ -32,6 +32,7 @@ document.getElementById('authForm').addEventListener('submit', async function(e)
     const submitBtn = document.getElementById('authSubmitBtn');
 
     errEl.style.display = 'none';
+    errEl.style.color = '#ef4444';
     submitBtn.disabled = true;
 
     const { data, error } = authMode === 'login'
@@ -371,7 +372,6 @@ function renderChart() {
         }
     });
 }
-
 // ==================== 2. ПЛАН ПРОБНИКОВ ====================
 document.getElementById('planDate').valueAsDate = new Date();
 let plans = JSON.parse(localStorage.getItem('examPlans')) || [];
@@ -441,24 +441,6 @@ function renderPlans() {
             <div class="list-card ${item.done ? 'done' : ''}">
                 <div class="list-left">
                     <input type="checkbox" class="custom-checkbox" ${item.done ? 'checked' : ''} onchange="togglePlan(${item.id})">
-function renderPlans() {
-    const list = document.getElementById('planList');
-    const empty = document.getElementById('emptyPlanMsg');
-
-    let sorted = [...plans].sort((a, b) => {
-        if (a.done !== b.done) return a.done - b.done;
-        return new Date(a.date) - new Date(b.date);
-    });
-
-    list.innerHTML = '';
-    if (sorted.length === 0) { empty.style.display = 'block'; return; }
-    empty.style.display = 'none';
-
-    sorted.forEach(item => {
-        list.innerHTML += `
-            <div class="list-card ${item.done ? 'done' : ''}">
-                <div class="list-left">
-                    <input type="checkbox" class="custom-checkbox" ${item.done ? 'checked' : ''} onchange="togglePlan(${item.id})">
                     <div class="item-info">
                         <div class="item-meta">
                             <span>📅 ${formatDate(item.date)}</span>
@@ -475,6 +457,7 @@ function renderPlans() {
         `;
     });
 }
+
 // ==================== 3. ЦЕЛИ И СУНДУЧОК ====================
 let goals = JSON.parse(localStorage.getItem('examGoals')) || [];
 let selectedDurationDays = 30;
@@ -665,7 +648,6 @@ function renderChestList() {
         `;
     });
 }
-
 // ==================== 4. ДОМАШНЕЕ ЗАДАНИЕ И СВЯЗЬ С ЦЕЛЯМИ ====================
 let homeworks = JSON.parse(localStorage.getItem('examHomeworks')) || [];
 let currentHwFilter = 'all';
@@ -747,12 +729,6 @@ function saveHomeworks() {
     pushDataToCloud();
     renderHomeworks();
 }
-
-function renderHomeworks() {
-    const list = document.getElementById('hwList');
-    const empty = document.getElementById('emptyHwMsg');
-
-    let filtered = homeworks.filter(h => currentHwFilter === 'all' || h.subject === currentHwFilter);
 
 function renderHomeworks() {
     const list = document.getElementById('hwList');
