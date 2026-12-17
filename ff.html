@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер подготовки ЕГЭ / ОГЭ</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+<div class="container">
+    <!-- Шапка -->
+    <header class="app-header">
+        <div class="logo-badge">ЕГЭ / ОГЭ</div>
+        <div class="auth-bar">
+            <span id="authStatusText">👤 Гостевой режим (данные только в этом браузере)</span>
+            <button type="button" id="openAuthBtn" class="auth-action-btn" onclick="openAuthModal()">Войти / Регистрация</button>
+            <button type="button" id="logoutBtn" class="auth-action-btn logout" onclick="logoutUser()" style="display: none;">Выйти</button>
+        </div>
+        <h1>Трекер подготовки</h1>
+        <p class="subtitle">Математика • Физика • Русский язык</p>
+
+        <nav class="main-nav">
+            <button type="button" class="nav-btn active" onclick="switchPage('results', this)">📊 Результаты</button>
+            <button type="button" class="nav-btn" onclick="switchPage('plans', this)">📅 План пробников</button>
+            <button type="button" class="nav-btn" onclick="switchPage('homework', this)">✅ ДЗ</button>
+            <button type="button" class="nav-btn" onclick="switchPage('goals', this)">🎯 Цели</button>
+        </nav>
+    </header>
+
+    <!-- СТРАНИЦА 1: РЕЗУЛЬТАТЫ -->
+    <section id="page-results" class="page-view active">
+        <div class="card">
+            <form id="examForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="date">📅 Дата</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="subject">📚 Предмет</label>
+                        <select id="subject">
+                            <option value="Математика">Математика</option>
+                            <option value="Физика">Физика</option>
+                            <option value="Русский язык">Русский язык</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="variant">📝 Вариант / Источник (необязательно)</label>
+                        <input type="text" id="variant" placeholder="Например: Статград №2">
+                    </div>
+                    <div class="input-group">
+                        <label for="primaryScore">🎯 Первичный балл <span id="maxPrimaryHint" class="hint-text">(макс. 32)</span></label>
+                        <input type="number" id="primaryScore" min="0" max="32" placeholder="Например: 18" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="score">📊 Вторичный балл (авто)</label>
+                        <input type="number" id="score" min="0" max="100" readonly>
+                    </div>
+                </div>
+                <button type="submit" class="add-btn">+ Добавить результат</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="section-header">
+                <h2>Динамика результатов</h2>
+            </div>
+            <div class="subject-tabs">
+                <button type="button" class="tab-btn active" onclick="setSubjectFilter('all', this)">Все предметы</button>
+                <button type="button" class="tab-btn" onclick="setSubjectFilter('Математика', this)">Математика</button>
+                <button type="button" class="tab-btn" onclick="setSubjectFilter('Физика', this)">Физика</button>
+                <button type="button" class="tab-btn" onclick="setSubjectFilter('Русский язык', this)">Русский язык</button>
+            </div>
+            <div class="chart-wrapper" id="chartWrapper" style="display: none;">
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-toolbar">
+                <h2>История попыток</h2>
+                <div class="sort-box">
+                    <label for="sortBy">Сортировка:</label>
+                    <select id="sortBy" onchange="renderTable()">
+                        <option value="dateDesc">Сначала новые ↓</option>
+                        <option value="dateAsc">Сначала старые ↑</option>
+                        <option value="scoreDesc">Сначала лучшие баллы ↓</option>
+                        <option value="scoreAsc">Сначала худшие баллы ↑</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Предмет</th>
+                            <th>Вариант</th>
+                            <th>Результат</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyMessage" class="empty-msg">
+                <div class="empty-icon">📭</div>
+                <p>Пока нет ни одного пробника. Добавьте первый результат выше!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- СТРАНИЦА 2: ПЛАН ПРОБНИКОВ -->
+    <section id="page-plans" class="page-view">
+        <div class="card">
+            <div class="section-header">
+                <h2>Запланировать пробник</h2>
+            </div>
+            <form id="planForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="planDate">📅 Планируемая дата</label>
+                        <input type="date" id="planDate" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="planSubject">📚 Предмет</label>
+                        <select id="planSubject">
+                            <option value="Математика">Математика</option>
+                            <option value="Физика">Физика</option>
+                            <option value="Русский язык">Русский язык</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="planVariant">📝 Какой вариант решать</label>
+                        <input type="text" id="planVariant" placeholder="Например: Ященко Вар. 5" required>
+                    </div>
+                </div>
+                <button type="submit" class="add-btn">+ Добавить в расписание</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="section-header">
+                <h2>Расписание пробников</h2>
+            </div>
+            <div id="planList" class="item-list"></div>
+            <div id="emptyPlanMsg" class="empty-msg">
+                <div class="empty-icon">🗓</div>
+                <p>План пробников пока пуст. Запланируйте ближайший вариант!</p>
+            </div>
+        </div>
+    </section>
+    <!-- СТРАНИЦА 3: ДОМАШНЕЕ ЗАДАНИЕ -->
+    <section id="page-homework" class="page-view">
+        <div class="card">
+            <div class="section-header">
+                <h2>📖 Новое домашнее задание</h2>
+            </div>
+            <form id="hwForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="hwSubject">📚 Предмет</label>
+                        <select id="hwSubject" onchange="updateGoalSelectOptions()">
+                            <option value="Математика">Математика</option>
+                            <option value="Физика">Физика</option>
+                            <option value="Русский язык">Русский язык</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="hwDeadline">⏰ Срок сдачи</label>
+                        <input type="date" id="hwDeadline">
+                    </div>
+                    <div class="input-group">
+                        <label for="hwTask">📝 Что нужно сделать (необязательно)</label>
+                        <input type="text" id="hwTask" placeholder="Например: Решить 15 номеров №13">
+                    </div>
+                    <div class="input-group">
+                        <label for="hwGoalLink">🎯 Засчитать в цель (необязательно)</label>
+                        <select id="hwGoalLink">
+                            <option value="">— Без привязки к цели —</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="hwAmountGroup" style="display: none;">
+                        <label for="hwAmount">➕ Сколько заданий в зачёт</label>
+                        <input type="number" id="hwAmount" min="1" value="1">
+                    </div>
+                </div>
+                <button type="submit" class="add-btn">+ Добавить в список ДЗ</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="table-toolbar">
+                <h2>Список ДЗ</h2>
+                <span class="hint-text">Нажмите на клетку справа, чтобы выполнить и убрать</span>
+            </div>
+            <div class="subject-tabs" style="margin-bottom: 16px;">
+                <button type="button" class="tab-btn hw-tab active" onclick="setHwFilter('all', this)">Все</button>
+                <button type="button" class="tab-btn hw-tab" onclick="setHwFilter('Математика', this)">Математика</button>
+                <button type="button" class="tab-btn hw-tab" onclick="setHwFilter('Физика', this)">Физика</button>
+                <button type="button" class="tab-btn hw-tab" onclick="setHwFilter('Русский язык', this)">Русский язык</button>
+            </div>
+            <div id="hwList" class="hw-checklist"></div>
+            <div id="emptyHwMsg" class="empty-msg">
+                <div class="empty-icon">🎉</div>
+                <p>Все задания выполнены! Список пуст.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- СТРАНИЦА 4: ЦЕЛИ -->
+    <section id="page-goals" class="page-view">
+        <div class="card">
+            <div class="table-toolbar" style="margin-bottom: 18px;">
+                <h2>🎯 Поставить новую цель</h2>
+                <button type="button" class="chest-btn" onclick="openChestModal()">
+                    🧰 Сундучок <span id="chestBadge" class="chest-count">0</span>
+                </button>
+            </div>
+            <form id="goalForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="goalSubject">📚 Предмет</label>
+                        <select id="goalSubject">
+                            <option value="Математика">Математика</option>
+                            <option value="Физика">Физика</option>
+                            <option value="Русский язык">Русский язык</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="goalTitle">🏆 Название цели</label>
+                        <input type="text" id="goalTitle" placeholder="Например: Решить 100 задач №15" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="goalTarget">🔢 Сколько нужно решить (шт.)</label>
+                        <input type="number" id="goalTarget" min="1" placeholder="100" required>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label>⏳ Срок выполнения цели:</label>
+                    <div class="duration-pills">
+                        <button type="button" class="dur-btn" onclick="selectDuration(14, this)">2 недели</button>
+                        <button type="button" class="dur-btn active" onclick="selectDuration(30, this)">1 месяц</button>
+                        <button type="button" class="dur-btn" onclick="selectDuration(60, this)">2 месяца</button>
+                        <button type="button" class="dur-btn" onclick="selectDuration(90, this)">3 месяца</button>
+                        <button type="button" class="dur-btn" onclick="selectDuration(120, this)">4 месяца</button>
+                        <button type="button" class="dur-btn" onclick="selectDuration(150, this)">5 месяцев</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="add-btn">+ Запустить цель</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="section-header">
+                <h2>Активные цели</h2>
+            </div>
+            <div id="activeGoalsList" class="goals-grid"></div>
+            <div id="emptyGoalsMsg" class="empty-msg">
+                <div class="empty-icon">🚀</div>
+                <p>Активных целей пока нет. Выберите срок и поставьте первую цель выше!</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: СУНДУЧОК ЦЕЛЕЙ -->
+<div id="chestModal" class="modal-overlay" onclick="closeChestOnBg(event)">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>🧰 Сундучок целей</h2>
+            <button type="button" class="close-modal-btn" onclick="closeChestModal()">✕</button>
+        </div>
+        <div class="subject-tabs" style="margin-bottom: 18px;">
+            <button type="button" class="tab-btn chest-tab active" onclick="switchChestTab('won', this)">
+                🏆 Выполненные (<span id="wonCount">0</span>)
+            </button>
+            <button type="button" class="tab-btn chest-tab" onclick="switchChestTab('failed', this)">
+                ⏳ Неуспешные (<span id="failedCount">0</span>)
+            </button>
+        </div>
+        <div id="chestList" class="goals-grid"></div>
+        <div id="emptyChestMsg" class="empty-msg">
+            <p>В этом разделе пока пусто.</p>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: ОБЛАЧНЫЙ АККАУНТ -->
+<div id="authModal" class="modal-overlay" onclick="if(event.target.id==='authModal') closeAuthModal()">
+    <div class="modal-box" style="max-width: 420px;">
+        <div class="modal-header">
+            <h2>☁️ Облачный аккаунт</h2>
+            <button type="button" class="close-modal-btn" onclick="closeAuthModal()">✕</button>
+        </div>
+        <div class="subject-tabs" style="margin-bottom: 18px;">
+            <button type="button" class="tab-btn auth-mode-tab active" onclick="setAuthMode('login', this)">Вход</button>
+            <button type="button" class="tab-btn auth-mode-tab" onclick="setAuthMode('register', this)">Регистрация</button>
+        </div>
+        <form id="authForm">
+            <div class="input-group" style="margin-bottom: 14px;">
+                <label for="authEmail">📧 Email</label>
+                <input type="email" id="authEmail" placeholder="student@example.ru" required>
+            </div>
+            <div class="input-group" style="margin-bottom: 18px;">
+                <label for="authPassword">🔑 Пароль (минимум 6 символов)</label>
+                <input type="password" id="authPassword" minlength="6" placeholder="••••••" required>
+            </div>
+            <p id="authErrorMsg" style="color: #ef4444; font-size: 13px; margin-bottom: 12px; display: none;"></p>
+            <button type="submit" id="authSubmitBtn" class="add-btn">Войти в аккаунт</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
