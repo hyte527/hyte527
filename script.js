@@ -1,6 +1,7 @@
 // ==================== ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ (SUPABASE) ====================
 const SUPABASE_URL = 'https://' + 'dvhqubuwierhxlbxzbaw' + '.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_6j8FogTo7VfHcjMQAn5eug_1BvF7clX';
+
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 let currentUser = null;
