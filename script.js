@@ -132,10 +132,10 @@ async function syncWithCloud(isInitialLoad = false) {
             const rows = await res.json();
             if (rows && rows.length > 0) {
                 const data = rows[0];
-                results = data.results || [];
-                plans = data.plans || [];
-                goals = data.goals || [];
-                homeworks = data.homeworks || [];
+                results = data.results || new Array();
+                plans = data.plans || new Array();
+                goals = data.goals || new Array();
+                homeworks = data.homeworks || new Array();
 
                 localStorage.setItem('examResults', JSON.stringify(results));
                 localStorage.setItem('examPlans', JSON.stringify(plans));
@@ -203,7 +203,7 @@ function formatDate(dateStr) {
 }
 // ==================== 1. РЕЗУЛЬТАТЫ, КОНВЕРТЕР И ГРАФИК ====================
 document.getElementById('date').valueAsDate = new Date();
-let results = JSON.parse(localStorage.getItem('examResults')) || [];
+let results = JSON.parse(localStorage.getItem('examResults') || '[]');
 let currentFilter = 'all';
 let myChart = null;
 
@@ -361,7 +361,7 @@ function renderChart() {
         { name: 'Русский язык', color: '#ea580c', bg: 'rgba(234, 88, 12, 0.12)' }
     ];
 
-    let datasets = [];
+    let datasets = new Array();
 
     if (currentFilter === 'all') {
         subjectsConfig.forEach(subj => {
@@ -417,10 +417,9 @@ function renderChart() {
         }
     });
 }
-
 // ==================== 2. ПЛАН ПРОБНИКОВ ====================
 document.getElementById('planDate').valueAsDate = new Date();
-let plans = JSON.parse(localStorage.getItem('examPlans')) || [];
+let plans = JSON.parse(localStorage.getItem('examPlans') || '[]');
 
 document.getElementById('planForm').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -479,27 +478,10 @@ function renderPlans() {
     });
 
     list.innerHTML = '';
-    if (sorted.length === 0) { empty.style.display = 'block'; return; }
-    empty.style.display = 'none';
-
-    sorted.forEach(item => {
-        list.innerHTML += `
-            <div class="list-card ${item.done ? 'done' : ''}">
-                <div class="list-left">
-                    <input type="checkbox" class="custom-checkbox" ${item.done ? 'checked' : ''} onchange="togglePlan(${item.id})">
-                    <div class="item-info">
-                        <div class="item-meta">
-function renderPlans() {
-    const list = document.getElementById('planList');
-    const empty = document.getElementById('emptyPlanMsg');
-
-    let sorted = [...plans].sort((a, b) => {
-        if (a.done !== b.done) return a.done - b.done;
-        return new Date(a.date) - new Date(b.date);
-    });
-
-    list.innerHTML = '';
-    if (sorted.length === 0) { empty.style.display = 'block'; return; }
+    if (sorted.length === 0) {
+        empty.style.display = 'block';
+        return;
+    }
     empty.style.display = 'none';
 
     sorted.forEach(item => {
@@ -820,7 +802,6 @@ function renderChestList() {
         chestList.appendChild(card);
     });
 }
-
 // ==================== 4. ДОМАШНЕЕ ЗАДАНИЕ И СВЯЗЬ С ЦЕЛЯМИ ====================
 let homeworks = JSON.parse(localStorage.getItem('examHomeworks') || '[]');
 let currentHwFilter = 'all';
